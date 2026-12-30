@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nécroloto Wrapped 2026</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Syne (Display Spotify-like kinetic font) + Space Grotesk + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --acid-green: #1ED760;
+      --hot-magenta: #FF2E93;
+      --electric-violet: #7C3AED;
+      --cyber-yellow: #FACC15;
+      --neon-orange: #FF5722;
+      --obsidian: #09090E;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #050508;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      height: 100dvh;
+      width: 100vw;
+    }
+
+    .font-display {
+      font-family: 'Syne', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .font-mono-num {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Ambient desktop mesh background */
+    .ambient-bg {
+      background: radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.28), transparent 45%),
+                  radial-gradient(circle at 85% 75%, rgba(255, 46, 147, 0.24), transparent 45%),
+                  radial-gradient(circle at 50% 50%, rgba(30, 215, 96, 0.14), transparent 55%),
+                  #050508;
+    }
+
+    /* Subtle SVG noise overlay for Spotify Wrapped print vibe */
+    .noise-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.07'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* Geometric animated shapes */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes floatPulse {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-12px) scale(1.05); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(22px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes ribbonSlide {
+      0% { transform: translateX(-20%) rotate(-8deg); }
+      100% { transform: translateX(0%) rotate(-8deg); }
+    }
+
+    .spin-slow {
+      animation: spinSlow 24s linear infinite;
+    }
+    .float-pulse {
+      animation: floatPulse 5s ease-in-out infinite;
+    }
+
+    .stagger-1 { animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+    .stagger-2 { animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; }
+    .stagger-3 { animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
+    .stagger-4 { animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both; }
+    .stagger-5 { animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both; }
+
+    /* Custom sleek scrollbar for inner cards */
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 99px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 99px;
+    }
+
+    /* Slide dynamic theme backgrounds */
+    .theme-0 { background: linear-gradient(155deg, #09090E 10%, #1a0b2e 55%, #1ED760 145%); }
+    .theme-1 { background: linear-gradient(150deg, #1ED760 0%, #064e3b 55%, #09090E 100%); }
+    .theme-2 { background: linear-gradient(150deg, #FF2E93 0%, #4c0519 60%, #09090E 100%); }
+    .theme-3 { background: linear-gradient(155deg, #7C3AED 0%, #1e1b4b 62%, #09090E 100%); }
+    .theme-4 { background: linear-gradient(160deg, #FF5722 0%, #450a0a 58%, #09090E 100%); }
+    .theme-5 { background: linear-gradient(150deg, #0f172a 0%, #3b0764 55%, #FF2E93 130%); }
+    .theme-6 { background: linear-gradient(145deg, #FACC15 0%, #b45309 45%, #09090E 95%); }
+    .theme-7 { background: linear-gradient(150deg, #1ED760 0%, #0f172a 55%, #7C3AED 115%); }
+    .theme-8 { background: linear-gradient(160deg, #09090E 0%, #1e1b4b 65%, #312e81 100%); }
+    .theme-9 { background: linear-gradient(150deg, #130722 0%, #09090E 55%, #052e16 100%); }
+
+    /* Story Container Sizing */
+    .story-shell {
+      width: 100%;
+      height: 100dvh;
+    }
+    @media (min-width: 640px) {
+      .story-shell {
+        width: 425px;
+        height: min(92dvh, 840px);
+        border-radius: 28px;
+        box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      }
+    }
+  </style>
+</head>
+<body class="ambient-bg flex items-center justify-center relative">
+
+  <!-- Desktop Left Navigation Button -->
+  <button id="desktopPrevBtn" aria-label="Slide précédente"
+    class="hidden sm:flex items-center justify-center w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-all mr-6 backdrop-blur-md active:scale-95 z-30">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+    </svg>
+  </button>
+
+  <!-- MAIN STORY SHELL -->
+  <main id="storyContainer" class="story-shell theme-0 relative overflow-hidden flex flex-col justify-between transition-colors duration-500">
+    
+    <!-- Noise Texture -->
+    <div class="noise-overlay absolute inset-0 z-10"></div>
+
+    <!-- Decorative Background Geometric Shapes (Dynamic per slide via JS) -->
+    <div id="bgDecor" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Confetti Canvas (Active on Slide 8 - Podium) -->
+    <canvas id="confettiCanvas" class="absolute inset-0 pointer-events-none z-20"></canvas>
+
+    <!-- TOP BAR: Story Progress + Header Controls -->
+    <header class="relative z-30 pt-3 px-3 sm:px-4 select-none" data-no-nav="true">
+      <!-- 10 Segmented Progress Bars -->
+      <div id="progressBars" class="grid grid-cols-10 gap-1 mb-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Brand Pill & Controls -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-full bg-black/50 border border-white/20 flex items-center justify-center text-sm shadow">💀</span>
+          <div>
+            <p class="text-[11px] font-bold tracking-wider uppercase text-white/90 leading-none">Nécroloto 2026</p>
+            <p id="slideCounterLabel" class="text-[10px] text-white/60 font-medium mt-0.5">Wrapped • 1/10</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <!-- Play/Pause Toggle -->
+          <button id="pauseBtn" title="Pause / Lecture"
+            class="w-8 h-8 rounded-full bg-black/40 hover:bg-black/60 border border-white/15 flex items-center justify-center text-white transition active:scale-90">
+            <svg id="pauseIcon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+            </svg>
+            <svg id="playIcon" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+
+          <!-- Synth Audio Toggle -->
+          <button id="audioBtn" title="Activer/Couper la musique synthé"
+            class="px-2.5 h-8 rounded-full bg-black/40 hover:bg-black/60 border border-white/15 flex items-center gap-1.5 text-white text-[11px] font-semibold transition active:scale-90">
+            <svg id="soundOnIcon" class="w-3.5 h-3.5 text-[#1ED760] hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+            </svg>
+            <svg id="soundOffIcon" class="w-3.5 h-3.5 text-white/70" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+            </svg>
+            <span id="audioLabel" class="hidden xs:inline">Son</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SLIDES CONTENT VIEWPORT -->
+    <section id="slideViewport" class="relative z-20 flex-1 flex flex-col justify-center px-5 py-3 overflow-hidden">
+      <!-- Dynamic Slide HTML injected here -->
+    </section>
+
+    <!-- BOTTOM HINT BAR -->
+    <footer class="relative z-20 px-5 pb-3.5 pt-1 flex items-center justify-between text-[11px] text-white/55 pointer-events-none">
+      <span id="footerHintLeft">← Retour</span>
+      <span id="footerStatus" class="font-medium tracking-wide uppercase text-[10px] text-white/70">Tapote à droite pour avancer →</span>
+    </footer>
+
+    <!-- Toast Notification for Clipboard -->
+    <div id="toast" class="fixed sm:absolute bottom-14 left-1/2 -translate-x-1/2 z-50 bg-[#1ED760] text-black font-bold text-xs px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 whitespace-nowrap">
+      Résumé copié dans le presse-papiers ! 📋
+    </div>
+  </main>
+
+  <!-- Desktop Right Navigation Button -->
+  <button id="desktopNextBtn" aria-label="Slide suivante"
+    class="hidden sm:flex items-center justify-center w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-all ml-6 backdrop-blur-md active:scale-95 z-30">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+    </svg>
+  </button>
+
+  <script>
+    /********************************************************************
+     * DATA: LES 9 JOUEURS DU NÉCROLOTO 2026 (100% FIDÈLE À LA GRILLE)
+     ********************************************************************/
+    const PLAYERS_DATA = [
+      {
+        id: "michael",
+        name: "Michaël",
+        rank: 1,
+        medal: "🥇",
+        ptsReal: 172,
+        ptsInit: 168,
+        ageStock: 1193,
+        ageCivilTotal: 1207,
+        deathsCount: 4,
+        accent: "#1ED760",
+        persona: "Le Vainqueur à la Photo-Finish",
+        quote: "Sacré champion pour 1 petit point grâce à la VAR de l'âge réel.",
+        doublePick: { name: "Imelda Marcos (96 ans)", dead: false, ptsReal: 0 },
+        bonusPick: { name: "Eva Marie Saint (102 ans)", alive: false, ptsReal: 0 },
+        hits: [
+          { name: "Arnaud Denis", ageDeath: 43, ptsReal: 58, ptsInit: 57 },
+          { name: "Loana Petrucciani", ageDeath: 48, ptsReal: 52, ptsInit: 51 },
+          { name: "Eric Dane", ageDeath: 53, ptsReal: 47, ptsInit: 46 },
+          { name: "Esther Rantzen", ageDeath: 86, ptsReal: 15, ptsInit: 14 }
+        ]
+      },
+      {
+        id: "carole",
+        name: "Carole",
+        rank: 2,
+        medal: "🥈",
+        ptsReal: 171,
+        ptsInit: 168,
+        ageStock: 1195,
+        ageCivilTotal: 1207,
+        deathsCount: 4,
+        accent: "#FF2E93",
+        persona: "La Miraculée de Dick Van Dyke",
+        quote: "Seule joueuse à sauver son centenaire bonus (+100 pts). Co-leader à 168 pts avant la VAR !",
+        doublePick: { name: "Roman Polanski (92 ans)", dead: false, ptsReal: 0 },
+        bonusPick: { name: "Dick Van Dyke (100 ans)", alive: true, ptsReal: 100, ptsInit: 101 },
+        hits: [
+          { name: "Dick Van Dyke (Vivant Bonus 🌟)", ageDeath: "Vivant !", ptsReal: 100, ptsInit: 101 },
+          { name: "Eric Dane", ageDeath: 53, ptsReal: 47, ptsInit: 46 },
+          { name: "Lionel Jospin", ageDeath: 88, ptsReal: 12, ptsInit: 11 },
+          { name: "Bernadette Chirac", ageDeath: 93, ptsReal: 8, ptsInit: 7 },
+          { name: "Édouard Balladur", ageDeath: 97, ptsReal: 4, ptsInit: 3 }
+        ]
+      },
+      {
+        id: "marie",
+        name: "Marie",
+        rank: 3,
+        medal: "🥉",
+        ptsReal: 154,
+        ptsInit: 150,
+        ageStock: 1200,
+        ageCivilTotal: 1215,
+        deathsCount: 3,
+        accent: "#FF5722",
+        persona: "La Reine Déchue au Dernier Virage",
+        quote: "En tête presque toute l'année avec son x2 légendaire sur Eric Dane, trahie fin 2026 par sa doyenne.",
+        doublePick: { name: "Eric Dane (53 ans) ⚡x2", dead: true, ptsReal: 94, ptsInit: 92 },
+        bonusPick: { name: "Madeleine Della Monica (114 ans)", alive: false, ptsReal: 0 },
+        hits: [
+          { name: "Eric Dane (Compte Double ⚡)", ageDeath: 53, ptsReal: 94, ptsInit: 92 },
+          { name: "Loana", ageDeath: 48, ptsReal: 52, ptsInit: 51 },
+          { name: "Bernadette Chirac", ageDeath: 93, ptsReal: 8, ptsInit: 7 }
+        ]
+      },
+      {
+        id: "aurelien",
+        name: "Aurélien",
+        rank: 4,
+        medal: "🎯",
+        ptsReal: 147,
+        ptsInit: 143,
+        ageStock: 1197,
+        ageCivilTotal: 1211,
+        deathsCount: 5,
+        accent: "#FACC15",
+        persona: "Le Chasseur de Têtes (5 Hits)",
+        quote: "Record absolu de personnalités décédées trouvées sur une seule grille (5).",
+        doublePick: { name: "Quinton Aaron (41 ans)", dead: false, ptsReal: 0 },
+        bonusPick: { name: "Edgar Morin (104 ans)", alive: false, ptsReal: 0 },
+        hits: [
+          { name: "Arnaud Denis", ageDeath: 43, ptsReal: 58, ptsInit: 57 },
+          { name: "Eric Dane", ageDeath: 53, ptsReal: 47, ptsInit: 46 },
+          { name: "Dolly Parton", ageDeath: 80, ptsReal: 20, ptsInit: 20 },
+          { name: "Ali Khamenei", ageDeath: 86, ptsReal: 14, ptsInit: 13 },
+          { name: "Bernadette Chirac", ageDeath: 93, ptsReal: 8, ptsInit: 7 }
+        ]
+      },
+      {
+        id: "bene",
+        name: "Béné",
+        rank: 5,
+        medal: "🎬",
+        ptsReal: 107,
+        ptsInit: 103,
+        ageStock: 1184,
+        ageCivilTotal: 1197,
+        deathsCount: 4,
+        accent: "#A855F7",
+        persona: "L'Outsider Solide (Dawson Forever)",
+        quote: "Seule à avoir vu venir James Van Der Beek (52 pts) + le classique Eric Dane (47 pts).",
+        doublePick: { name: "Joan Collins (92 ans)", dead: false, ptsReal: 0 },
+        bonusPick: { name: "Ethel Caterham (117 ans)", alive: false, ptsReal: 0 },
+        hits: [
+          { name: "James Van Der Beek", ageDeath: 48, ptsReal: 52, ptsInit: 51 },
+          { name: "Eric Dane", ageDeath: 53, ptsReal: 47, ptsInit: 46 },
+          { name: "Édouard Balladur", ageDeath: 97, ptsReal: 4, ptsInit: 3 },
+          { name: "Philippe Bouvard", ageDeath: 96, ptsReal: 4, ptsInit: 3 }
+        ]
+      },
+      {
+        id: "mo",
+        name: "Mo",
+        rank: 6,
+        medal: "🧘",
+        ptsReal: 15,
+        ptsInit: 12,
+        ageStock: 620,
+        ageCivilTotal: 627,
+        deathsCount: 2,
+        accent: "#38BDF8",
+        persona: "Le Moine Minimaliste",
+        quote: "6 noms cochés, 580 ans laissés au placard, grille 100% valide… et il bat quand même 3 joueurs !",
+        doublePick: { name: "Clint Eastwood (96 ans) ⚡x2", dead: true, ptsReal: 10, ptsInit: 8 },
+        bonusPick: { name: "Edgar Morin (104 ans)", alive: false, ptsReal: 0 },
+        hits: [
+          { name: "Clint Eastwood (Compte Double ⚡)", ageDeath: 96, ptsReal: 10, ptsInit: 8 },
+          { name: "Warren Buffett", ageDeath: 96, ptsReal: 5, ptsInit: 4 }
+        ]
+      },
+      {
+        id: "thais",
+        name: "Thaïs",
+        rank: 7,
+        medal: "🕊️",
+        ptsReal: 13,
+        ptsInit: 11,
+        ageStock: 1199,
+        ageCivilTotal: 1213,
+        deathsCount: 2,
+        accent: "#FB7185",
+        persona: "L'Optimiste Malgré Elle",
+        quote: "Grille réglée au millimètre (1199/1200 ans) et des célébrités qui se portent comme un charme.",
+        doublePick: { name: "Jack Nicholson (88 ans)", dead: false, ptsReal: 0 },
+        bonusPick: { name: "Marie-Rose Tessier (115 ans)", alive: false, ptsReal: 0 },
+        hits: [
+          { name: "Bernadette Chirac", ageDeath: 93, ptsReal: 8, ptsInit: 7 },
+          { name: "Clint Eastwood", ageDeath: 96, ptsReal: 5, ptsInit: 4 }
+        ]
+      },
+      {
+        id: "camille",
+        name: "Camille",
+        rank: 8,
+        medal: "👀",
+        ptsReal: 5,
+        ptsInit: 4,
+        ageStock: 1202,
+        ageCivilTotal: 1219,
+        deathsCount: 1,
+        accent: "#F43F5E",
+        persona: "Double Dose de Poutine",
+        quote: "1202 ans au compteur (⚠️ +2 ans) et Vladimir Poutine inscrit lignes 2 ET 12 au cas où il mourrait deux fois.",
+        doublePick: { name: "Gérald Darmanin (43 ans)", dead: false, ptsReal: 0 },
+        bonusPick: { name: "Madeleine Della Monica (114 ans)", alive: false, ptsReal: 0 },
+        hits: [
+          { name: "Clint Eastwood", ageDeath: 96, ptsReal: 5, ptsInit: 4 }
+        ]
+      },
+      {
+        id: "gio",
+        name: "Gio",
+        rank: 8,
+        medal: "⚠️",
+        ptsReal: 5,
+        ptsInit: 4,
+        ageStock: 1201,
+        ageCivilTotal: 1215,
+        deathsCount: 1,
+        accent: "#EAB308",
+        persona: "Un An de Trop, Cinq Petits Points",
+        quote: "Ex-æquo avec Camille : 1201 ans au 1er février (⚠️ +1 an) et seul Clint Eastwood sauve l'honneur.",
+        doublePick: { name: "Gérard Depardieu (77 ans)", dead: false, ptsReal: 0 },
+        bonusPick: { name: "Ethel Caterham (117 ans)", alive: false, ptsReal: 0 },
+        hits: [
+          { name: "Clint Eastwood", ageDeath: 96, ptsReal: 5, ptsInit: 4 }
+        ]
+      }
+    ];
+
+    /********************************************************************
+     * PROCEDURAL RETRO-SYNTH WEB AUDIO ENGINE (NO EXTERNAL URLS)
+     ********************************************************************/
+    class WrappedSynth {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timer = null;
+        this.step = 0;
+        // Upbeat dark-synthwave arpeggio in D minor (Hz)
+        this.notes = [146.83, 174.61, 220.00, 261.63, 293.66, 261.63, 220.00, 329.63];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playTick(freq, duration = 0.16, type = 'triangle', vol = 0.05) {
+        if (!this.ctx || !this.isPlaying) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      }
+
+      start() {
+        this.init();
+        if (!this.ctx) return;
+        this.isPlaying = true;
+        if (this.timer) clearInterval(this.timer);
+        this.timer = setInterval(() => {
+          if (!this.isPlaying) return;
+          const freq = this.notes[this.step % this.notes.length];
+          this.playTick(freq, 0.19, 'sawtooth', 0.035);
+          if (this.step % 4 === 0) {
+            this.playTick(freq * 0.5, 0.26, 'triangle', 0.055);
+          }
+          this.step++;
+        }, 210);
+      }
+
+      stop() {
+        this.isPlaying = false;
+        if (this.timer) {
+          clearInterval(this.timer);
+          this.timer = null;
+        }
+      }
+
+      toggle() {
+        if (this.isPlaying) {
+          this.stop();
+          return false;
+        } else {
+          this.start();
+          return true;
+        }
+      }
+    }
+
+    const synth = new WrappedSynth();
+
+    /********************************************************************
+     * STORY STATE & CONFIGURATION
+     ********************************************************************/
+    const TOTAL_SLIDES = 10;
+    const SLIDE_DURATION_MS = 8500; // 8.5 seconds per slide
+
+    let currentSlide = 0;
+    let isPaused = false;
+    let slideProgress = 0; // 0 to 100
+    let lastFrameTime = performance.now();
+    let selectedPlayerId = "michael";
+    let showInitialPtsLeaderboard = false;
+
+    const storyContainer = document.getElementById("storyContainer");
+    const slideViewport = document.getElementById("slideViewport");
+    const progressBarsContainer = document.getElementById("progressBars");
+    const slideCounterLabel = document.getElementById("slideCounterLabel");
+    const bgDecor = document.getElementById("bgDecor");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const pauseIcon = document.getElementById("pauseIcon");
+    const playIcon = document.getElementById("playIcon");
+    const audioBtn = document.getElementById("audioBtn");
+    const soundOnIcon = document.getElementById("soundOnIcon");
+    const soundOffIcon = document.getElementById("soundOffIcon");
+    const footerStatus = document.getElementById("footerStatus");
+
+    // Initialize top segmented bars
+    const progressFills = [];
+    for (let i = 0; i < TOTAL_SLIDES; i++) {
+      const track = document.createElement("div");
+      track.className = "h-1 rounded-full bg-white/25 overflow-hidden cursor-pointer";
+      track.addEventListener("click", (e) => {
+        e.stopPropagation();
+        goToSlide(i);
+      });
+      const fill = document.createElement("div");
+      fill.className = "h-full bg-white rounded-full transition-none";
+      fill.style.width = "0%";
+      track.appendChild(fill);
+      progressBarsContainer.appendChild(track);
+      progressFills.push(fill);
+    }
+
+    /********************************************************************
+     * DECORATIVE SPOTIFY-WRAPPED GEOMETRIC BACKGROUNDS
+     ********************************************************************/
+    function renderDecor(index) {
+      const shapes = [
+        // 0: Cover
+        `<svg class="spin-slow absolute -top-20 -right-20 w-72 h-72 opacity-25 text-[#1ED760]" viewBox="0 0 200 200" fill="currentColor">
+           <polygon points="100,0 123,70 195,70 137,112 159,182 100,140 41,182 63,112 5,70 77,70"/>
+         </svg>
+         <div class="float-pulse absolute -bottom-24 -left-16 w-72 h-72 rounded-full border-[22px] border-[#FF2E93]/25"></div>`,
+        // 1: Numbers
+        `<div class="spin-slow absolute -bottom-28 -right-24 w-80 h-80 rounded-full border-[28px] border-dashed border-white/15"></div>
+         <div class="absolute top-16 -left-16 w-48 h-48 rounded-full bg-black/25 blur-xl"></div>`,
+        // 2: MVP Eric Dane
+        `<svg class="spin-slow absolute -top-16 -left-16 w-64 h-64 opacity-20 text-[#FACC15]" viewBox="0 0 200 200" fill="currentColor">
+           <path d="M100 0 L130 70 L200 100 L130 130 L100 200 L70 130 L0 100 L70 70 Z"/>
+         </svg>
+         <div class="float-pulse absolute bottom-10 -right-14 w-56 h-56 rounded-full bg-[#FF2E93]/20 blur-2xl"></div>`,
+        // 3: Centenarians
+        `<div class="absolute -top-20 right-[-60px] w-72 h-72 rounded-full border-[18px] border-[#1ED760]/25 float-pulse"></div>
+         <div class="absolute bottom-[-50px] left-[-50px] w-64 h-64 rounded-3xl rotate-45 border-[14px] border-white/10"></div>`,
+        // 4: Marie Drama
+        `<svg class="absolute top-12 right-[-40px] w-56 h-56 opacity-20 text-black" viewBox="0 0 100 100" fill="currentColor">
+           <circle cx="50" cy="50" r="45"/>
+         </svg>
+         <div class="absolute -bottom-16 -left-10 w-80 h-32 bg-black/30 -rotate-12"></div>`,
+        // 5: Strategies
+        `<div class="spin-slow absolute top-1/3 -right-28 w-72 h-72 border-[16px] border-[#FACC15]/15 rounded-3xl"></div>`,
+        // 6: Plot Twist 168-168
+        `<div class="float-pulse absolute inset-x-0 top-1/4 h-40 bg-black/25 -skew-y-6"></div>`,
+        // 7: VAR & Podium
+        `<svg class="spin-slow absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-96 opacity-20 text-white" viewBox="0 0 200 200" fill="currentColor">
+           <polygon points="100,5 120,78 195,78 135,122 155,195 100,150 45,195 65,122 5,78 80,78"/>
+         </svg>`,
+        // 8: Full Leaderboard
+        `<div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#1ED760]/15 blur-2xl"></div>
+         <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#FF2E93]/15 blur-2xl"></div>`,
+        // 9: Player Cards
+        `<div class="absolute top-10 -right-20 w-60 h-60 rounded-full bg-[#7C3AED]/20 blur-2xl"></div>
+         <div class="absolute bottom-10 -left-20 w-60 h-60 rounded-full bg-[#1ED760]/15 blur-2xl"></div>`
+      ];
+      bgDecor.innerHTML = shapes[index] || "";
+    }
+
+    /********************************************************************
+     * SLIDE TEMPLATES (1 TO 10)
+     ********************************************************************/
+    function getSlideHTML(index) {
+      switch (index) {
+        // SLIDE 1: INTRO
+        case 0:
+          return `
+            <div class="flex flex-col justify-between h-full py-4">
+              <div class="stagger-1">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold tracking-widest uppercase text-[#1ED760]">
+                  <span class="w-2 h-2 rounded-full bg-[#1ED760] animate-ping"></span>
+                  1er FÉV — 31 DÉC 2026
+                </span>
+              </div>
+
+              <div class="my-auto">
+                <p class="stagger-2 text-xs font-extrabold uppercase tracking-[0.25em] text-[#FF2E93] mb-2">
+                  ÉDITION OFFICIELLE
+                </p>
+                <h1 class="stagger-2 font-display text-[42px] sm:text-[46px] font-extrabold leading-[0.94] tracking-tight uppercase text-white">
+                  NÉCRO<span class="text-[#1ED760]">LOTO</span><br/>
+                  WRAPPED<br/>
+                  <span class="inline-block mt-1 px-3 py-0.5 bg-[#FF2E93] text-black rounded-xl">2026</span>
+                </h1>
+                <p class="stagger-3 mt-5 text-sm sm:text-[15px] text-white/85 font-medium leading-relaxed">
+                  9 amis. 117 pronostics douteux. 11 mois à rafraîchir Wikipédia à chaque alerte info BFM.
+                </p>
+              </div>
+
+              <div class="stagger-4 pt-2" data-no-nav="true">
+                <button id="startWrappedBtn"
+                  class="w-full py-4 px-6 rounded-full bg-[#1ED760] hover:bg-[#3be477] text-black font-display font-extrabold text-base tracking-wide uppercase shadow-[0_10px_30px_rgba(30,215,96,0.45)] flex items-center justify-center gap-2.5 transition transform active:scale-95">
+                  <span>Lancer le Wrapped</span>
+                  <span class="text-lg">▶</span>
+                </button>
+                <p class="text-center text-[11px] text-white/50 mt-2.5">
+                  Marie • Camille • Carole • Michaël • Mo • Thaïs • Béné • Gio • Aurélien
+                </p>
+              </div>
+            </div>
+          `;
+
+        // SLIDE 2: LA SAISON EN CHIFFRES
+        case 1:
+          return `
+            <div class="flex flex-col justify-center h-full gap-3.5">
+              <div class="stagger-1">
+                <span class="px-2.5 py-1 rounded-md bg-black/40 text-[#1ED760] text-[11px] font-bold uppercase tracking-wider">
+                  Bilan Global 2026
+                </span>
+                <h2 class="font-display text-3xl font-extrabold uppercase leading-none mt-2 text-white">
+                  La Saison<br/>en Chiffres
+                </h2>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 stagger-2">
+                <div class="bg-black/45 backdrop-blur-md border border-white/15 rounded-2xl p-3 text-center">
+                  <div class="font-mono-num text-3xl font-bold text-[#FACC15]" data-count="9">0</div>
+                  <div class="text-[11px] text-white/80 font-semibold mt-0.5 leading-tight">Joueurs en lice</div>
+                </div>
+                <div class="bg-black/45 backdrop-blur-md border border-white/15 rounded-2xl p-3 text-center">
+                  <div class="font-mono-num text-3xl font-bold text-[#FF2E93]" data-count="13">0</div>
+                  <div class="text-[11px] text-white/80 font-semibold mt-0.5 leading-tight">Célébrités décédées</div>
+                </div>
+                <div class="bg-black/45 backdrop-blur-md border border-white/15 rounded-2xl p-3 text-center">
+                  <div class="font-mono-num text-3xl font-bold text-[#1ED760]" data-count="790">0</div>
+                  <div class="text-[11px] text-white/80 font-semibold mt-0.5 leading-tight">Points distribués</div>
+                </div>
+              </div>
+
+              <div class="stagger-3 bg-black/55 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-[#1ED760]">🛡️ Club des Immortels 2026</span>
+                  <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-white/75">0 pt rapporté</span>
+                </div>
+                <p class="text-xs text-white/75 mb-3">
+                  Les plus cochés dans vos grilles… mais toujours debout au 31 décembre :
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1.5 rounded-xl bg-white/10 text-xs font-bold">💪 Bruce Willis <b class="text-[#FACC15]">×4</b></span>
+                  <span class="px-2.5 py-1.5 rounded-xl bg-white/10 text-xs font-bold">🛹 Michael J. Fox <b class="text-[#FACC15]">×4</b></span>
+                  <span class="px-2.5 py-1.5 rounded-xl bg-white/10 text-xs font-bold">🎙️ Morgan Freeman <b class="text-[#1ED760]">×3</b></span>
+                  <span class="px-2.5 py-1.5 rounded-xl bg-white/10 text-xs font-bold">👑 Charles III <b class="text-[#1ED760]">×3</b></span>
+                  <span class="px-2.5 py-1.5 rounded-xl bg-white/10 text-xs font-bold"> bandana Renaud <b class="text-[#1ED760]">×3</b></span>
+                </div>
+              </div>
+            </div>
+          `;
+
+        // SLIDE 3: MVP DE LA FAUCHEUSE (ERIC DANE)
+        case 2:
+          return `
+            <div class="flex flex-col justify-center h-full gap-4">
+              <div class="stagger-1">
+                <span class="px-2.5 py-1 rounded-md bg-black/45 text-[#FACC15] text-[11px] font-bold uppercase tracking-wider">
+                  MVP de la Faucheuse
+                </span>
+                <h2 class="font-display text-3xl font-extrabold uppercase leading-tight mt-2">
+                  Le séisme<br/><span class="text-[#FACC15]">Eric Dane</span>
+                </h2>
+              </div>
+
+              <div class="stagger-2 bg-black/50 backdrop-blur-md border border-white/20 rounded-3xl p-4 relative overflow-hidden">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-xs uppercase font-bold text-white/60">Disparu à 53 ans</p>
+                    <p class="font-mono-num text-5xl font-extrabold text-white mt-0.5"><span data-count="282">0</span> <span class="text-xl text-[#FF2E93]">PTS</span></p>
+                  </div>
+                  <div class="w-14 h-14 rounded-2xl bg-[#FF2E93]/25 border border-[#FF2E93] flex items-center justify-center text-3xl">
+                    💥
+                  </div>
+                </div>
+                <p class="text-xs text-white/80 mt-2">
+                  Générés à lui tout seul sur l'ensemble du tournoi ! Coché par <b>5 joueurs sur 9</b> :
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-2.5">
+                  <span class="px-2.5 py-1 rounded-full bg-[#FF2E93] text-black text-[11px] font-extrabold">Marie (94 pts ⚡)</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-semibold">Carole (47)</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-semibold">Michaël (47)</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-semibold">Béné (47)</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-semibold">Aurélien (47)</span>
+                </div>
+              </div>
+
+              <div class="stagger-3 bg-[#FACC15] text-black rounded-2xl p-4 shadow-lg">
+                <div class="flex items-center gap-2 font-extrabold text-xs uppercase tracking-wider">
+                  <span>🎰 Le Braquage de l'Année</span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold mt-1 leading-snug">
+                  <b>Marie</b> avait osé le placer en <b>Mort Compte Double</b> :
+                  <span class="inline-block bg-black text-[#FACC15] font-mono-num font-bold px-2 py-0.5 rounded mt-1">
+                    2 × (100 - 53) = 94 points
+                  </span>
+                  d'un seul coup (92 pts initiaux) !
+                </p>
+              </div>
+            </div>
+          `;
+
+        // SLIDE 4: L'HÉCATOMBE DES CENTENAIRES
+        case 3:
+          return `
+            <div class="flex flex-col justify-center h-full gap-3.5">
+              <div class="stagger-1">
+                <span class="px-2.5 py-1 rounded-md bg-black/40 text-[#1ED760] text-[11px] font-bold uppercase tracking-wider">
+                  Le Vivant Bonus (+100 ans)
+                </span>
+                <h2 class="font-display text-[28px] sm:text-3xl font-extrabold uppercase leading-none mt-2">
+                  L'Hécatombe des<br/><span class="text-[#1ED760]">Centenaires</span>
+                </h2>
+                <p class="text-xs text-white/75 mt-1.5">
+                  La règle : ton centenaire survit à 2026 = <b>son âge en points</b>. Il décède = <b>0 point</b>.
+                </p>
+              </div>
+
+              <div class="stagger-2 bg-black/45 border border-red-400/30 rounded-2xl p-3.5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-extrabold uppercase text-red-400">☠️ 8 paris sur 9 ont trépassé</span>
+                  <span class="text-[11px] font-bold bg-red-500/20 text-red-300 px-2 py-0.5 rounded-full">0 pt</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 text-[11px] text-white/80">
+                  <div class="bg-white/5 px-2.5 py-1.5 rounded-lg">✗ M. Della Monica <span class="text-white/50">(×2)</span></div>
+                  <div class="bg-white/5 px-2.5 py-1.5 rounded-lg">✗ Ethel Caterham <span class="text-white/50">(×2)</span></div>
+                  <div class="bg-white/5 px-2.5 py-1.5 rounded-lg">✗ Edgar Morin <span class="text-white/50">(×2)</span></div>
+                  <div class="bg-white/5 px-2.5 py-1.5 rounded-lg">✗ Marie-Rose Tessier</div>
+                  <div class="bg-white/5 px-2.5 py-1.5 rounded-lg col-span-2">✗ Eva Marie Saint <span class="text-white/50">(102 ans, chez Michaël)</span></div>
+                </div>
+              </div>
+
+              <div class="stagger-3 bg-[#1ED760] text-black rounded-3xl p-4 shadow-[0_12px_30px_rgba(30,215,96,0.3)]">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider bg-black text-[#1ED760] px-2.5 py-0.5 rounded-full">
+                    🕺 L'Unique Survivant
+                  </span>
+                  <span class="font-mono-num text-2xl font-extrabold">+100 PTS</span>
+                </div>
+                <h3 class="font-display text-xl font-extrabold mt-2">Dick Van Dyke</h3>
+                <p class="text-xs font-semibold mt-0.5 leading-snug">
+                  100 ans révolus au 1er fév (101 ans civil) et toujours en pleine forme ! Choisi uniquement par <b>Carole</b>, qui rafle le jackpot bonus toute seule.
+                </p>
+              </div>
+            </div>
+          `;
+
+        // SLIDE 5: LE DRAME DE L'ANNÉE (MARIE)
+        case 4:
+          return `
+            <div class="flex flex-col justify-center h-full gap-4">
+              <div class="stagger-1">
+                <span class="px-2.5 py-1 rounded-md bg-black/45 text-[#FACC15] text-[11px] font-bold uppercase tracking-wider">
+                  Le Drame de la Saison 💔
+                </span>
+                <h2 class="font-display text-[29px] sm:text-3xl font-extrabold uppercase leading-none mt-2">
+                  La Cruelle Fin<br/>d'Année de <span class="text-[#FACC15]">Marie</span>
+                </h2>
+              </div>
+
+              <div class="stagger-2 bg-black/45 backdrop-blur-md border border-white/15 rounded-2xl p-4 space-y-3">
+                <div class="flex items-start gap-3">
+                  <span class="text-xl">👑</span>
+                  <div>
+                    <p class="text-xs font-bold uppercase text-[#1ED760]">Acte 1 : Seule au sommet</p>
+                    <p class="text-xs text-white/85 mt-0.5 leading-relaxed">
+                      Avec <b>Eric Dane en x2</b> (94 pts), <b>Loana</b> (52 pts) et <b>Bernadette Chirac</b> (8 pts), Marie caracole en tête pendant des mois avec ses +113 pts virtuels de vivant bonus…
+                    </p>
+                  </div>
+                </div>
+
+                <div class="h-px bg-white/10"></div>
+
+                <div class="flex items-start gap-3">
+                  <span class="text-xl">📉</span>
+                  <div>
+                    <p class="text-xs font-bold uppercase text-[#FF2E93]">Acte 2 : Le coup de théâtre hivernal</p>
+                    <p class="text-xs text-white/85 mt-0.5 leading-relaxed">
+                      Sa doyenne <b>Madeleine Della Monica</b> (114 ans) s'éteint en fin d'année. Son vivant bonus tombe instantanément à <b>zéro</b> !
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stagger-3 grid grid-cols-2 gap-2.5">
+                <div class="bg-white/10 border border-white/15 rounded-2xl p-3 text-center">
+                  <p class="text-[10px] uppercase font-bold text-white/60">Score virtuel</p>
+                  <p class="font-mono-num text-2xl font-bold line-through text-white/50 mt-0.5">267 pts</p>
+                  <p class="text-[10px] text-white/50">1re haut la main</p>
+                </div>
+                <div class="bg-black/60 border border-[#FACC15]/50 rounded-2xl p-3 text-center">
+                  <p class="text-[10px] uppercase font-bold text-[#FACC15]">Score final</p>
+                  <p class="font-mono-num text-2xl font-extrabold text-white mt-0.5">154 pts</p>
+                  <p class="text-[10px] text-[#FACC15] font-semibold">3e sur le podium 🥉</p>
+                </div>
+              </div>
+            </div>
+          `;
+
+        // SLIDE 6: MUSÉE DES STRATÉGIES AUDACIEUSES
+        case 5:
+          return `
+            <div class="flex flex-col justify-center h-full gap-2.5">
+              <div class="stagger-1 mb-0.5">
+                <span class="px-2.5 py-1 rounded-md bg-white/10 text-[#FACC15] text-[10px] font-bold uppercase tracking-wider">
+                  Hall of Fame Tactique
+                </span>
+                <h2 class="font-display text-2xl sm:text-[27px] font-extrabold uppercase leading-tight mt-1.5">
+                  3 Salles, 3 Ambiances
+                </h2>
+              </div>
+
+              <!-- Mo -->
+              <div class="stagger-2 bg-black/50 border border-[#38BDF8]/40 rounded-2xl p-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-[#38BDF8]">🧘 Le Maître du Minimalisme : MO</span>
+                  <span class="font-mono-num text-xs font-bold bg-[#38BDF8]/20 text-[#38BDF8] px-2 py-0.5 rounded-full">15 pts</span>
+                </div>
+                <p class="text-[11px] text-white/85 mt-1 leading-snug">
+                  Grille <b>100% valide</b> avec seulement <b>6 noms + 1 bonus</b> (620 ans utilisés, 580 ans laissés en stock !). Avec Clint Eastwood en x2 (10 pts) et Warren Buffett (5 pts), il bat 3 grilles complètes.
+                </p>
+              </div>
+
+              <!-- Aurélien -->
+              <div class="stagger-3 bg-black/50 border border-[#1ED760]/40 rounded-2xl p-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-[#1ED760]">🎯 Le Sniper Prolifique : AURÉLIEN</span>
+                  <span class="font-mono-num text-xs font-bold bg-[#1ED760]/20 text-[#1ED760] px-2 py-0.5 rounded-full">5 morts</span>
+                </div>
+                <p class="text-[11px] text-white/85 mt-1 leading-snug">
+                  Record de cibles atteintes : Arnaud Denis (58), Eric Dane (47), Dolly Parton (20), Ali Khamenei (14) et Bernadette Chirac (8) = <b>147 pts</b>.
+                </p>
+              </div>
+
+              <!-- Camille & Gio -->
+              <div class="stagger-4 bg-black/50 border border-[#FF2E93]/40 rounded-2xl p-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-[#FF2E93]">🚓 Police des 1200 ans : CAMILLE & GIO</span>
+                  <span class="font-mono-num text-xs font-bold bg-[#FF2E93]/20 text-[#FF2E93] px-2 py-0.5 rounded-full">5 pts</span>
+                </div>
+                <p class="text-[11px] text-white/85 mt-1 leading-snug">
+                  Camille dépasse à <b>1202 ans</b> et a inscrit <b>Vladimir Poutine deux fois</b> (lignes 2 et 12) au cas où. Gio déborde d'un petit an (<b>1201 ans</b>). Karma : 5 pts chacun !
+                </p>
+              </div>
+            </div>
+          `;
+
+        // SLIDE 7: LE PLOT TWIST 168 - 168
+        case 6:
+          return `
+            <div class="flex flex-col justify-center h-full gap-4 text-center">
+              <div class="stagger-1">
+                <span class="px-3 py-1 rounded-full bg-black/60 text-[#FACC15] text-[11px] font-extrabold uppercase tracking-widest">
+                  ⚡ Plot Twist Historique ⚡
+                </span>
+                <h2 class="font-display text-3xl font-extrabold uppercase mt-2.5 leading-none text-white drop-shadow">
+                  Égalité Parfaite !
+                </h2>
+              </div>
+
+              <div class="stagger-2 bg-black/75 border-2 border-[#FACC15] rounded-3xl p-5 shadow-2xl">
+                <p class="text-[11px] uppercase tracking-widest text-white/60 font-bold mb-2">
+                  Colonne initiale « Points Remportés »
+                </p>
+                <div class="flex items-center justify-around">
+                  <div>
+                    <p class="font-display font-extrabold text-lg text-[#1ED760]">MICHAËL</p>
+                    <p class="font-mono-num text-4xl font-extrabold text-white mt-1" data-count="168">0</p>
+                    <p class="text-[10px] text-white/60 mt-0.5">4 décès trouvés</p>
+                  </div>
+                  <div class="text-2xl font-display font-extrabold text-[#FACC15]">VS</div>
+                  <div>
+                    <p class="font-display font-extrabold text-lg text-[#FF2E93]">CAROLE</p>
+                    <p class="font-mono-num text-4xl font-extrabold text-white mt-1" data-count="168">0</p>
+                    <p class="text-[10px] text-white/60 mt-0.5">4 décès + Dick Van Dyke</p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="stagger-3 text-xs sm:text-sm text-white/90 bg-black/45 rounded-2xl p-3.5 font-medium leading-relaxed">
+                Au départ, seule la colonne basée sur l'âge civil 2026 faisait foi. Mais avec un <b>168 à 168</b> improbable au sommet, impossible de partager le trône… Il a fallu sortir la <b>VAR</b> !
+              </p>
+            </div>
+          `;
+
+        // SLIDE 8: LA VAR DE L'ÂGE RÉEL & LE SACRE
+        case 7:
+          return `
+            <div class="flex flex-col justify-center h-full gap-3.5">
+              <div class="stagger-1 text-center">
+                <span class="px-3 py-1 rounded-full bg-black/50 text-[#1ED760] text-[11px] font-extrabold uppercase tracking-wider">
+                  📺 Décision VAR • Âge Réel Exact
+                </span>
+                <h2 class="font-display text-[28px] sm:text-3xl font-extrabold uppercase mt-2 leading-none">
+                  1 Point d'Écart !
+                </h2>
+                <p class="text-xs text-white/80 mt-1">
+                  Recalcul au jour exact du décès & au 1er février 2026 :
+                </p>
+              </div>
+
+              <!-- Winner Card -->
+              <div class="stagger-2 bg-gradient-to-br from-[#FACC15] via-[#fde047] to-[#f59e0b] text-black rounded-3xl p-4 shadow-[0_15px_35px_rgba(250,204,21,0.35)] relative overflow-hidden">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider bg-black text-[#FACC15] px-2.5 py-0.5 rounded-full">
+                    🏆 Champion 2026
+                  </span>
+                  <span class="text-xs font-bold opacity-80">Init : 168 pts</span>
+                </div>
+                <div class="flex items-baseline justify-between mt-2">
+                  <h3 class="font-display text-3xl font-extrabold uppercase">🥇 Michaël</h3>
+                  <div class="font-mono-num text-3xl font-extrabold"><span data-count="172">0</span> <span class="text-sm">PTS</span></div>
+                </div>
+                <p class="text-[11px] font-semibold mt-1 opacity-90">
+                  Arnaud Denis (58) • Loana (52) • Eric Dane (47) • Esther Rantzen (15)
+                </p>
+              </div>
+
+              <!-- 2nd & 3rd -->
+              <div class="stagger-3 space-y-2">
+                <div class="bg-black/55 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex items-center justify-between">
+                  <div>
+                    <p class="font-display text-base font-extrabold text-white">🥈 2e • Carole</p>
+                    <p class="text-[11px] text-white/70">À 1 pt du titre ! (Init : 168 pts)</p>
+                  </div>
+                  <div class="font-mono-num text-2xl font-extrabold text-[#FF2E93]">171 <span class="text-xs">pts</span></div>
+                </div>
+
+                <div class="bg-black/55 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex items-center justify-between">
+                  <div>
+                    <p class="font-display text-base font-extrabold text-white">🥉 3e • Marie</p>
+                    <p class="text-[11px] text-white/70">Reine du x2 Eric Dane (Init : 150 pts)</p>
+                  </div>
+                  <div class="font-mono-num text-2xl font-extrabold text-[#1ED760]">154 <span class="text-xs">pts</span></div>
+                </div>
+              </div>
+            </div>
+          `;
+
+        // SLIDE 9: CLASSEMENT OFFICIEL COMPLET
+        case 8:
+          return `
+            <div class="flex flex-col h-full justify-between py-1" data-no-nav="true">
+              <div class="stagger-1 flex items-end justify-between mb-2">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#1ED760]">Tableau Final</span>
+                  <h2 class="font-display text-2xl font-extrabold uppercase leading-none">Classement 2026</h2>
+                </div>
+                <button id="toggleScoreModeBtn"
+                  class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-[10px] font-bold uppercase tracking-wider transition active:scale-95">
+                  ${showInitialPtsLeaderboard ? "Mode : Pts Initiaux" : "Mode : Âge Réel (VAR)"}
+                </button>
+              </div>
+
+              <div class="stagger-2 flex-1 overflow-y-auto custom-scroll space-y-1.5 pr-1">
+                ${PLAYERS_DATA.map((p) => {
+                  const mainScore = showInitialPtsLeaderboard ? p.ptsInit : p.ptsReal;
+                  const subScore = showInitialPtsLeaderboard ? `VAR: ${p.ptsReal}` : `Init: ${p.ptsInit}`;
+                  const overLimit = p.ageStock > 1200;
+                  const isTop3 = p.rank <= 3;
+                  return `
+                    <div class="flex items-center justify-between px-3 py-2 rounded-xl ${isTop3 ? 'bg-white/15 border border-white/25' : 'bg-black/45 border border-white/10'}">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-6 text-center font-mono-num font-bold text-sm ${p.rank === 1 ? 'text-[#FACC15]' : 'text-white/75'}">
+                          ${p.rank <= 3 ? p.medal : p.rank + '.'}
+                        </span>
+                        <div class="truncate">
+                          <div class="flex items-center gap-1.5">
+                            <span class="font-bold text-xs sm:text-sm text-white truncate">${p.name}</span>
+                            ${overLimit ? '<span class="text-[10px] px-1.5 py-0.2 bg-red-500/30 text-red-200 rounded font-bold">⚠️ ' + p.ageStock + 'a</span>' : ''}
+                            ${p.id === 'mo' ? '<span class="text-[10px] px-1.5 py-0.2 bg-sky-500/25 text-sky-200 rounded font-bold">620a</span>' : ''}
+                          </div>
+                          <p class="text-[10px] text-white/60 truncate">
+                            ${p.deathsCount} mort${p.deathsCount > 1 ? 's' : ''}${p.bonusPick.alive ? ' + Bonus 🌟' : ''} • ${p.ageStock} ans
+                          </p>
+                        </div>
+                      </div>
+                      <div class="text-right shrink-0 ml-2">
+                        <div class="font-mono-num font-extrabold text-sm sm:text-base text-[#1ED760]">${mainScore} <span class="text-[10px] font-semibold">pts</span></div>
+                        <div class="text-[9px] text-white/50 font-medium">${subScore}</div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+
+              <div class="stagger-3 pt-2 flex justify-end">
+                <button id="goToCardsBtn"
+                  class="w-full py-2.5 rounded-xl bg-[#1ED760] text-black font-display font-extrabold text-xs uppercase tracking-wider hover:bg-[#3be477] transition active:scale-95">
+                  Explorer les Cartes Joueurs →
+                </button>
+              </div>
+            </div>
+          `;
+
+        // SLIDE 10: CARTES PERSO INTERACTIVES DES 9 JOUEURS
+        case 9:
+          const p = PLAYERS_DATA.find(item => item.id === selectedPlayerId) || PLAYERS_DATA[0];
+          const over1200 = p.ageStock > 1200;
+          return `
+            <div class="flex flex-col h-full justify-between py-0.5" data-no-nav="true">
+              <!-- Player Selector Pills -->
+              <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#1ED760] mb-1.5">
+                   Choisis un joueur pour voir sa Carte Wrapped :
+                </p>
+                <div class="flex flex-wrap gap-1 pb-1">
+                  ${PLAYERS_DATA.map(pl => {
+                    const active = pl.id === p.id;
+                    return `
+                      <button data-player-pill="${pl.id}"
+                        class="px-2.5 py-1 rounded-full text-[11px] font-bold transition active:scale-95 ${
+                          active
+                            ? 'bg-[#1ED760] text-black shadow-md'
+                            : 'bg-white/10 text-white/80 hover:bg-white/20'
+                        }">
+                        ${pl.rank <= 3 ? pl.medal + ' ' : ''}${pl.name}
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+
+              <!-- Personalized Wrapped Card -->
+              <div class="my-auto bg-gradient-to-b from-white/12 to-black/70 backdrop-blur-xl border border-white/20 rounded-3xl p-4 shadow-2xl overflow-y-auto custom-scroll max-h-[62dvh]">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/15 text-white/90">
+                      Rang #${p.rank}${p.rank === 8 ? ' ex-æquo' : ''} • Nécroloto 2026
+                    </span>
+                    <h3 class="font-display text-2xl font-extrabold text-white mt-1 flex items-center gap-1.5">
+                      <span>${p.medal}</span>
+                      <span>${p.name}</span>
+                    </h3>
+                    <p class="text-xs font-bold mt-0.5" style="color:${p.accent}">${p.persona}</p>
+                  </div>
+                  <div class="text-right bg-black/50 border border-white/15 rounded-2xl px-3 py-2 shrink-0">
+                    <div class="font-mono-num text-2xl font-extrabold text-[#1ED760] leading-none">${p.ptsReal}</div>
+                    <div class="text-[9px] uppercase font-bold text-white/60 mt-0.5">Pts Âge Réel</div>
+                    <div class="text-[10px] text-white/55 font-mono-num mt-0.5">Init: ${p.ptsInit}</div>
+                  </div>
+                </div>
+
+                <p class="text-[11px] text-white/80 italic mt-2.5 bg-black/35 rounded-xl px-3 py-2 border border-white/10">
+                  « ${p.quote} »
+                </p>
+
+                <!-- Mini KPI row -->
+                <div class="grid grid-cols-3 gap-1.5 mt-2.5 text-center">
+                  <div class="bg-white/5 rounded-xl p-2">
+                    <div class="font-mono-num text-sm font-bold text-white">${p.deathsCount}</div>
+                    <div class="text-[9px] text-white/60 uppercase">Décès</div>
+                  </div>
+                  <div class="bg-white/5 rounded-xl p-2">
+                    <div class="font-mono-num text-sm font-bold ${over1200 ? 'text-red-400' : 'text-white'}">${p.ageStock}a</div>
+                    <div class="text-[9px] text-white/60 uppercase">${over1200 ? '⚠️ >1200a' : 'Âge 01/02'}</div>
+                  </div>
+                  <div class="bg-white/5 rounded-xl p-2">
+                    <div class="font-mono-num text-sm font-bold ${p.bonusPick.alive ? 'text-[#1ED760]' : 'text-white/50'}">
+                      ${p.bonusPick.alive ? '+100' : '0'}
+                    </div>
+                    <div class="text-[9px] text-white/60 uppercase">Bonus 100+</div>
+                  </div>
+                </div>
+
+                <!-- Scored Points Breakdown -->
+                <div class="mt-3">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-white/60 mb-1.5">
+                    Détail des points marqués :
+                  </p>
+                  <div class="space-y-1">
+                    ${p.hits.map(h => `
+                      <div class="flex items-center justify-between text-xs bg-black/45 px-2.5 py-1.5 rounded-lg border border-white/10">
+                        <span class="font-semibold text-white truncate pr-2">${h.name} <span class="text-[10px] text-white/50">(${h.ageDeath}${typeof h.ageDeath === 'number' ? 'a' : ''})</span></span>
+                        <span class="font-mono-num font-bold text-[#1ED760] shrink-0">+${h.ptsReal} pts</span>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <!-- Special Picks Status -->
+                <div class="mt-2.5 pt-2 border-t border-white/10 grid grid-cols-1 gap-1 text-[10px] text-white/70">
+                  <div class="flex justify-between">
+                    <span>⚡ Compte Double : <b class="text-white">${p.doublePick.name}</b></span>
+                    <span class="${p.doublePick.dead ? 'text-[#1ED760] font-bold' : 'text-white/45'}">${p.doublePick.dead ? '+' + p.doublePick.ptsReal + ' pts' : 'Vivant (0)'}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>🎂 Vivant Bonus : <b class="text-white">${p.bonusPick.name}</b></span>
+                    <span class="${p.bonusPick.alive ? 'text-[#1ED760] font-bold' : 'text-red-300/80'}">${p.bonusPick.alive ? '+100 pts' : 'Décédé (0)'}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="grid grid-cols-2 gap-2 pt-2">
+                <button id="copyPlayerBtn"
+                  class="py-2.5 px-3 rounded-xl bg-[#1ED760] hover:bg-[#3be477] text-black font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                  <span>Copier le résumé</span>
+                  <span>📋</span>
+                </button>
+                <button id="restartStoryBtn"
+                  class="py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                  <span>Recommencer</span>
+                  <span>↺</span>
+                </button>
+              </div>
+            </div>
+          `;
+      }
+    }
+
+    /********************************************************************
+     * ANIMATED COUNTERS & CONFETTI CELEBRATION
+     ********************************************************************/
+    function animateCounters() {
+      const counters = slideViewport.querySelectorAll("[data-count]");
+      counters.forEach(el => {
+        const target = parseInt(el.getAttribute("data-count"), 10);
+        const duration = 900;
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target);
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // Confetti engine for Slide 8 (index 7)
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiActive = false;
+
+    function resizeConfetti() {
+      confettiCanvas.width = storyContainer.clientWidth;
+      confettiCanvas.height = storyContainer.clientHeight;
+    }
+    window.addEventListener("resize", resizeConfetti);
+
+    function launchConfetti() {
+      resizeConfetti();
+      confettiActive = true;
+      const colors = ["#1ED760", "#FF2E93", "#FACC15", "#7C3AED", "#FFFFFF"];
+      confettiPieces = Array.from({ length: 75 }, () => ({
+        x: Math.random() * confettiCanvas.width,
+        y: -20 - Math.random() * confettiCanvas.height * 0.5,
+        w: 6 + Math.random() * 6,
+        h: 8 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2 + Math.random() * 3.5,
+        vx: -1.5 + Math.random() * 3,
+        rot: Math.random() * Math.PI,
+        vRot: -0.1 + Math.random() * 0.2
+      }));
+    }
+
+    function stopConfetti() {
+      confettiActive = false;
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+
+    function updateConfetti() {
+      if (!confettiActive) return;
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      let alive = 0;
+      confettiPieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        if (p.y < confettiCanvas.height + 20) alive++;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      });
+      if (alive === 0) stopConfetti();
+    }
+
+    /********************************************************************
+     * SLIDE RENDERING & NAVIGATION
+     ********************************************************************/
+    function updatePauseUI() {
+      if (isPaused) {
+        pauseIcon.classList.add("hidden");
+        playIcon.classList.remove("hidden");
+      } else {
+        pauseIcon.classList.remove("hidden");
+        playIcon.classList.add("hidden");
+      }
+    }
+
+    function bindSlideInteractiveEvents() {
+      // Slide 1 CTA
+      const startBtn = document.getElementById("startWrappedBtn");
+      if (startBtn) {
+        startBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (!synth.isPlaying) {
+            const on = synth.toggle();
+            updateAudioUI(on);
+          }
+          isPaused = false;
+          updatePauseUI();
+          goToSlide(1);
+        });
+      }
+
+      // Slide 9 toggle mode & go to cards
+      const toggleModeBtn = document.getElementById("toggleScoreModeBtn");
+      if (toggleModeBtn) {
+        toggleModeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          showInitialPtsLeaderboard = !showInitialPtsLeaderboard;
+          slideViewport.innerHTML = getSlideHTML(currentSlide);
+          bindSlideInteractiveEvents();
+        });
+      }
+
+      const goToCardsBtn = document.getElementById("goToCardsBtn");
+      if (goToCardsBtn) {
+        goToCardsBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          goToSlide(9);
+        });
+      }
+
+      // Slide 10 player pills
+      const pills = slideViewport.querySelectorAll("[data-player-pill]");
+      pills.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectedPlayerId = btn.getAttribute("data-player-pill");
+          slideViewport.innerHTML = getSlideHTML(9);
+          bindSlideInteractiveEvents();
+        });
+      });
+
+      // Copy player summary
+      const copyBtn = document.getElementById("copyPlayerBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const p = PLAYERS_DATA.find(item => item.id === selectedPlayerId) || PLAYERS_DATA[0];
+          const hitsList = p.hits.map(h => `${h.name} (+${h.ptsReal})`).join(", ");
+          const summary =
+            `💀 NÉCROLOTO WRAPPED 2026 — ${p.name.toUpperCase()} ${p.medal}\n` +
+            `Rang : #${p.rank} | Titre : "${p.persona}"\n` +
+            `Score VAR (Âge réel) : ${p.ptsReal} pts (Score initial : ${p.ptsInit} pts)\n` +
+            `Âge cumulé au 01/02/2026 : ${p.ageStock} ans\n` +
+            `Points marqués : ${hitsList}`;
+          copyToClipboard(summary);
+        });
+      }
+
+      // Restart story
+      const restartBtn = document.getElementById("restartStoryBtn");
+      if (restartBtn) {
+        restartBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          isPaused = false;
+          updatePauseUI();
+          goToSlide(0);
+        });
+      }
+    }
+
+    function copyToClipboard(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Résumé de la carte copié ! 📋");
+      } catch (err) {
+        showToast("Impossible de copier automatiquement");
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2400);
+    }
+
+    function goToSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= TOTAL_SLIDES) {
+        // Stay on last slide and pause
+        index = TOTAL_SLIDES - 1;
+        isPaused = true;
+        updatePauseUI();
+      }
+
+      // Update theme class
+      storyContainer.className = `story-shell theme-${index} relative overflow-hidden flex flex-col justify-between transition-colors duration-500`;
+
+      currentSlide = index;
+      slideProgress = 0;
+      slideCounterLabel.textContent = `Wrapped • ${index + 1}/${TOTAL_SLIDES}`;
+
+      // Auto-pause on final interactive slide so players can browse all 9 cards freely
+      if (index === TOTAL_SLIDES - 1) {
+        isPaused = true;
+        slideProgress = 100;
+        updatePauseUI();
+        footerStatus.textContent = "Explore les 9 joueurs ci-dessus ✨";
+      } else if (index === 8) {
+        footerStatus.textContent = "Clique sur le bouton ou à droite →";
+      } else {
+        footerStatus.textContent = "Tapote à droite pour avancer →";
+      }
+
+      // Confetti on Slide 8 (index 7)
+      if (index === 7) {
+        launchConfetti();
+      } else {
+        stopConfetti();
+      }
+
+      // Render decor + slide HTML
+      renderDecor(index);
+      slideViewport.innerHTML = getSlideHTML(index);
+      animateCounters();
+      bindSlideInteractiveEvents();
+      updateProgressBarsUI();
+
+      // Subtle audio flourish on slide change
+      if (synth.isPlaying) {
+        synth.playTick(587.33, 0.12, "sine", 0.045);
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < TOTAL_SLIDES - 1) {
+        goToSlide(currentSlide + 1);
+      } else {
+        slideProgress = 100;
+        isPaused = true;
+        updatePauseUI();
+        updateProgressBarsUI();
+      }
+    }
+
+    function prevSlide() {
+      if (slideProgress > 18 && currentSlide !== TOTAL_SLIDES - 1) {
+        slideProgress = 0;
+        updateProgressBarsUI();
+      } else if (currentSlide > 0) {
+        if (currentSlide === TOTAL_SLIDES - 1) {
+          isPaused = false;
+          updatePauseUI();
+        }
+        goToSlide(currentSlide - 1);
+      }
+    }
+
+    function updateProgressBarsUI() {
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        if (i < currentSlide) {
+          progressFills[i].style.width = "100%";
+        } else if (i === currentSlide) {
+          progressFills[i].style.width = `${Math.min(100, slideProgress)}%`;
+        } else {
+          progressFills[i].style.width = "0%";
+        }
+      }
+    }
+
+    /********************************************************************
+     * MAIN ANIMATION LOOP (PROGRESS + CONFETTI)
+     ********************************************************************/
+    function mainLoop(now) {
+      const dt = now - lastFrameTime;
+      lastFrameTime = now;
+
+      if (!isPaused && currentSlide < TOTAL_SLIDES - 1) {
+        slideProgress += (dt / SLIDE_DURATION_MS) * 100;
+        if (slideProgress >= 100) {
+          nextSlide();
+        } else {
+          updateProgressBarsUI();
+        }
+      }
+
+      updateConfetti();
+      requestAnimationFrame(mainLoop);
+    }
+
+    /********************************************************************
+     * CONTROLS: TAP ZONES, KEYBOARD, PAUSE & AUDIO
+     ********************************************************************/
+    function updateAudioUI(on) {
+      if (on) {
+        soundOnIcon.classList.remove("hidden");
+        soundOffIcon.classList.add("hidden");
+      } else {
+        soundOnIcon.classList.add("hidden");
+        soundOffIcon.classList.remove("hidden");
+      }
+    }
+
+    pauseBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      isPaused = !isPaused;
+      updatePauseUI();
+    });
+
+    audioBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const on = synth.toggle();
+      updateAudioUI(on);
+    });
+
+    document.getElementById("desktopPrevBtn").addEventListener("click", () => prevSlide());
+    document.getElementById("desktopNextBtn").addEventListener("click", () => nextSlide());
+
+    // Instagram Story Tap Navigation (Left 33% = Prev, Right 67% = Next)
+    // Ignores clicks inside interactive elements marked with data-no-nav="true" or buttons
+    storyContainer.addEventListener("click", (e) => {
+      if (e.target.closest("button") || e.target.closest("[data-no-nav='true']")) {
+        return;
+      }
+      const rect = storyContainer.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      if (clickX < rect.width * 0.33) {
+        prevSlide();
+      } else {
+        nextSlide();
+      }
+    });
+
+    // Touch swipe left/right support
+    let touchStartX = null;
+    let touchStartY = null;
+    storyContainer.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    storyContainer.addEventListener("touchend", (e) => {
+      if (touchStartX === null || e.changedTouches.length === 0) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      touchStartX = null;
+      touchStartY = null;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Keyboard navigation
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === " ") {
+        e.preventDefault();
+        isPaused = !isPaused;
+        updatePauseUI();
+      }
+    });
+
+    // Boot on load
+    window.onload = function () {
+      goToSlide(0);
+      lastFrameTime = performance.now();
+      requestAnimationFrame(mainLoop);
+    };
+  </script>
+</body>
+</html>
